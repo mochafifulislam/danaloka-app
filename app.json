@@ -1,48 +1,48 @@
-﻿{
-    "expo":  {
-                 "name":  "DanaLoka",
-                 "slug":  "danaloka",
-                 "version":  "1.0.1",
-                 "orientation":  "portrait",
-                 "icon":  "./assets/icon.png",
-                 "userInterfaceStyle":  "light",
-                 "ios":  {
-                             "supportsTablet":  true,
-                             "bundleIdentifier":  "com.danaloka.finance",
-                             "infoPlist":  {
-                                               "NSUserTrackingUsageDescription":  "DanaLoka tidak melacak aktivitas Anda. Seluruh data tersimpan lokal di perangkat."
-                                           }
-                         },
-                 "android":  {
-                                 "package":  "com.danaloka.finance",
-                                 "versionCode":  3,
-                                 "softwareKeyboardLayoutMode":  "resize",
-                                 "adaptiveIcon":  {
-                                                      "foregroundImage":  "./assets/adaptive-icon.png",
-                                                      "backgroundColor":  "#0F3D3E"
-                                                  },
-                                 "permissions":  [
-                                                     "POST_NOTIFICATIONS"
-                                                 ]
-                             },
-                 "web":  {
-                             "bundler":  "metro",
-                             "favicon":  "./assets/favicon.png"
-                         },
-                 "plugins":  [
-                                 [
-                                     "expo-notifications",
-                                     {
-                                         "color":  "#1A5F5A"
-                                     }
-                                 ],
-                                 "expo-secure-store",
-                                 "expo-font"
-                             ],
-                 "extra":  {
-                               "eas":  {
-                                           "projectId":  "7f490df7-608a-4c82-9966-0aa4484f0eca"
-                                       }
-                           }
-             }
+{
+  "expo": {
+    "name": "DanaLoka",
+    "slug": "danaloka",
+    "version": "1.0.1",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.danaloka.finance",
+      "infoPlist": {
+        "NSUserTrackingUsageDescription": "DanaLoka tidak melacak aktivitas Anda. Seluruh data tersimpan lokal di perangkat."
+      }
+    },
+    "android": {
+      "package": "com.danaloka.finance",
+      "versionCode": 4,
+      "softwareKeyboardLayoutMode": "resize",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0F3D3E"
+      },
+      "permissions": [
+        "POST_NOTIFICATIONS"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "color": "#1A5F5A"
+        }
+      ],
+      "expo-secure-store",
+      "expo-font"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "7f490df7-608a-4c82-9966-0aa4484f0eca"
+      }
+    }
+  }
 }
