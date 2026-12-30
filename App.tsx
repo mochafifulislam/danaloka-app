@@ -1009,7 +1009,9 @@ try {
     signal: controller.signal,
     });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const data = await res.json();
+  const rawText = await res.text();
+  const cleanText = rawText.replace(/^\uFEFF/, "").trim();
+  const data = JSON.parse(cleanText);
   const latestCode = Number(data?.versionCode ?? 0);
   if (latestCode > currentCode && data?.downloadUrl) {
     setAvailableUpdateVersion(String(data?.versionName ?? `code ${latestCode}`));
