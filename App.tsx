@@ -1007,8 +1007,7 @@ const timer = setTimeout(() => controller.abort(), 8000);
 try {
   const res = await fetch(`${REMOTE_VERSION_URL}?t=${Date.now()}`, {
     signal: controller.signal,
-    headers: { "Cache-Control": "no-cache" },
-  });
+    });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const data = await res.json();
   const latestCode = Number(data?.versionCode ?? 0);
@@ -1021,10 +1020,11 @@ try {
     if (typeof setUpdateDownloadUrl === "function") setUpdateDownloadUrl(null);
     setUpdateCheckStatus("Aplikasi sudah di versi terbaru.");
   }
-} catch {
+} catch (err) {
+  const detail = err instanceof Error ? err.message : String(err);
   setAvailableUpdateVersion(null);
   if (typeof setUpdateDownloadUrl === "function") setUpdateDownloadUrl(null);
-  setUpdateCheckStatus("Gagal memeriksa pembaruan (cek koneksi atau gunakan APK manual).");
+  setUpdateCheckStatus(`Gagal memeriksa pembaruan: ${detail}`);
 } finally {
   clearTimeout(timer);
   setIsCheckingUpdate(false);
