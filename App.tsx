@@ -58,7 +58,7 @@ const STORAGE_GOALS = '@danaloka_goals_v2';
 const STORAGE_ANALYTICS_TAB = '@danaloka_analytics_tab_v1';
 const STORAGE_UPDATE_BANNER_DISMISSED = '@danaloka_update_banner_dismissed_v1';
 const STORAGE_MONTHLY_BUDGET = '@danaloka_monthly_budget_v1';
-const REMOTE_VERSION_URL = ''; // Optional URL returning { "version": "1.0.1", "versionCode": 3 }.
+const REMOTE_VERSION_URL = "https://raw.githubusercontent.com/mochafifulislam/danaloka-app/master/version.json"; // Optional URL returning { "version": "1.0.1", "versionCode": 3 }.
 const UPDATE_CHECK_TIMEOUT_MS = 5000;
 const INSTALLED_APP_VERSION = Constants.expoConfig?.version?.trim() || '';
 const INSTALLED_ANDROID_VERSION_CODE = Constants.expoConfig?.android?.versionCode ?? null;
@@ -985,74 +985,51 @@ function DanaLokaApp() {
   };
 
   const checkForUpdates = async () => {
-    if (isCheckingUpdate) return;
-    if (!REMOTE_VERSION_URL.trim()) {
-      setAvailableUpdateVersion(null);
-      setUpdateCheckStatus('Pemeriksaan online belum dikonfigurasi. DanaLoka tetap dapat digunakan offline.');
-      setShowSettingsModal(false);
-      setShowUpdateGuide(true);
-      return;
-    }
+if (isCheckingUpdate) return;
+const nativeCode = Number(Application?.nativeBuildVersion ?? 0);
+const configCode = Number(Constants?.expoConfig?.android?.versionCode ?? 0);
+const currentCode = nativeCode > 0 ? nativeCode : (Number.isFinite(configCode) ? configCode : 0);
 
-    setIsCheckingUpdate(true);
-    setUpdateCheckStatus('');
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), UPDATE_CHECK_TIMEOUT_MS);
-    try {
-      const response = await fetch(REMOTE_VERSION_URL, {
-        headers: { Accept: 'application/json' },
-        signal: controller.signal,
-      });
-      if (!response.ok) throw new Error('Version check failed');
+if (!REMOTE_VERSION_URL.trim()) {
+  setAvailableUpdateVersion(null);
+  if (typeof setUpdateDownloadUrl === "function") setUpdateDownloadUrl(null);
+  setUpdateCheckStatus("Pemeriksaan online belum dikonfigurasi. DanaLoka tetap dapat digunakan offline.");
+  setShowSettingsModal(false);
+  setShowUpdateGuide(true);
+  return;
+}
 
-      const payload: unknown = await response.json();
-      if (!isRecord(payload) || typeof payload.version !== 'string' || !payload.version.trim()) {
-        throw new Error('Invalid version manifest');
-      }
-
-      const latestVersion = payload.version.trim();
-      const latestVersionCode = typeof payload.versionCode === 'number' && Number.isInteger(payload.versionCode)
-        ? payload.versionCode
-        : null;
-      const versionComparison = INSTALLED_APP_VERSION
-        ? compareVersions(latestVersion, INSTALLED_APP_VERSION)
-        : null;
-      const buildComparison = latestVersionCode !== null && INSTALLED_ANDROID_VERSION_CODE !== null
-        ? latestVersionCode - INSTALLED_ANDROID_VERSION_CODE
-        : null;
-
-      if (versionComparison === null && buildComparison === null) {
-        setAvailableUpdateVersion(null);
-        setUpdateCheckStatus('Versi terbaru belum dapat dibandingkan dengan versi terpasang.');
-        setShowSettingsModal(false);
-        setShowUpdateGuide(true);
-        return;
-      }
-
-      const isNewer = versionComparison !== null
-        ? versionComparison > 0 || (versionComparison === 0 && (buildComparison ?? 0) > 0)
-        : (buildComparison ?? 0) > 0;
-      if (isNewer) {
-        setAvailableUpdateVersion(latestVersion);
-        setShowSettingsModal(false);
-        setShowUpdateGuide(true);
-        setUpdateCheckStatus(`Pembaruan versi ${latestVersion} tersedia.`);
-      } else {
-        setAvailableUpdateVersion(null);
-        setUpdateCheckStatus('DanaLoka sudah menggunakan versi terbaru.');
-        setShowSettingsModal(false);
-        setShowUpdateGuide(true);
-      }
-    } catch {
-      setAvailableUpdateVersion(null);
-      setUpdateCheckStatus('Pemeriksaan tidak tersedia saat ini. DanaLoka tetap dapat digunakan offline.');
-      setShowSettingsModal(false);
-      setShowUpdateGuide(true);
-    } finally {
-      clearTimeout(timeoutId);
-      setIsCheckingUpdate(false);
-    }
-  };
+setIsCheckingUpdate(true);
+const controller = new AbortController();
+const timer = setTimeout(() => controller.abort(), 8000);
+try {
+  const res = await fetch(`${REMOTE_VERSION_URL}?t=${Date.now()}`, {
+    signal: controller.signal,
+    headers: { "Cache-Control": "no-cache" },
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const data = await res.json();
+  const latestCode = Number(data?.versionCode ?? 0);
+  if (latestCode > currentCode && data?.downloadUrl) {
+    setAvailableUpdateVersion(String(data?.versionName ?? `code ${latestCode}`));
+    if (typeof setUpdateDownloadUrl === "function") setUpdateDownloadUrl(String(data.downloadUrl));
+    setUpdateCheckStatus(String(data?.notes || "Versi APK baru tersedia."));
+  } else {
+    setAvailableUpdateVersion(null);
+    if (typeof setUpdateDownloadUrl === "function") setUpdateDownloadUrl(null);
+    setUpdateCheckStatus("Aplikasi sudah di versi terbaru.");
+  }
+} catch {
+  setAvailableUpdateVersion(null);
+  if (typeof setUpdateDownloadUrl === "function") setUpdateDownloadUrl(null);
+  setUpdateCheckStatus("Gagal memeriksa pembaruan (cek koneksi atau gunakan APK manual).");
+} finally {
+  clearTimeout(timer);
+  setIsCheckingUpdate(false);
+  setShowSettingsModal(false);
+  setShowUpdateGuide(true);
+}
+};;
 
   useEffect(() => {
     if (availableGoalPockets.length === 0) {
