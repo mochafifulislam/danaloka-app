@@ -1,4 +1,5 @@
-﻿import React, { useEffect, useRef, useMemo, useState } from 'react';
+﻿import * as Application from "expo-application";
+import React, { useEffect, useRef, useMemo, useState } from 'react';
 import { Animated, Image, Keyboard, PanResponder, Platform, Switch, View } from 'react-native';
 import {
   KeyboardAvoidingView,
@@ -228,6 +229,7 @@ function DanaLokaApp() {
   const [isCheckingUpdate, setIsCheckingUpdate] = useState(false);
   const [updateCheckStatus, setUpdateCheckStatus] = useState('');
   const [availableUpdateVersion, setAvailableUpdateVersion] = useState<string | null>(null);
+  const [updateDownloadUrl, setUpdateDownloadUrl] = useState<string | null>(null);
   const [showUpdateGuide, setShowUpdateGuide] = useState(false);
   const [showPocketManagerModal, setShowPocketManagerModal] = useState(false);
   const [showUpdateBanner, setShowUpdateBanner] = useState(true);
