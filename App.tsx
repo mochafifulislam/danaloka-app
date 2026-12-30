@@ -1,6 +1,6 @@
 ﻿import * as Application from "expo-application";
 import React, { useEffect, useRef, useMemo, useState } from 'react';
-import { Animated, Image, Keyboard, PanResponder, Platform, Switch, View } from 'react-native';
+import { Animated, Image, Keyboard, Linking, PanResponder, Platform, Switch, View } from 'react-native';
 import {
   KeyboardAvoidingView,
   AppState,
@@ -1832,7 +1832,7 @@ try {
         </View>
         <View style={styles.headerActions}>
           <TouchableOpacity
-            style={styles.bellBtn}
+            style={[styles.bellBtn, { position: "relative" }]}
             onPress={() => {
               setOwnerNameDraft(ownerName);
               setShowSettingsModal(true);
@@ -1841,19 +1841,24 @@ try {
             accessibilityLabel="Buka pengaturan"
           >
             <Ionicons name="settings-outline" size={21} color="#FFFFFF" />
+            {availableUpdateVersion ? (
+              <View
+                pointerEvents="none"
+                style={{
+                  position: "absolute",
+                  top: 5,
+                  right: 5,
+                  width: 8,
+                  height: 8,
+                  borderRadius: 4,
+                  backgroundColor: "#F59E0B",
+                  borderWidth: 1.5,
+                  borderColor: "#0F3D3E",
+                }}
+              />
+            ) : null}
           </TouchableOpacity>
-          <TouchableOpacity
-            style={[styles.bellBtn, reminderOn && styles.bellBtnActive]}
-            onPress={() => setShowNotifModal(true)}
-            accessibilityRole="button"
-            accessibilityLabel={reminderOn ? 'Pengingat harian aktif' : 'Atur pengingat harian'}
-          >
-            <Ionicons
-              name={reminderOn ? 'notifications' : 'notifications-off-outline'}
-              size={22}
-              color="#FFFFFF"
-            />
-          </TouchableOpacity>
+
         </View>
       </View>
 
@@ -3313,9 +3318,11 @@ try {
                   <Text style={styles.updateGuideClose}>×</Text>
                 </TouchableOpacity>
               </View>
+
               {updateCheckStatus ? (
                 <Text style={styles.updateCheckStatus}>{updateCheckStatus}</Text>
               ) : null}
+
               {availableUpdateVersion || !updateCheckStatus ? (
                 <>
                   <Text style={styles.updateGuideText}>
@@ -3330,6 +3337,27 @@ try {
                 </>
               ) : null}
             </ScrollView>
+
+            {availableUpdateVersion && updateDownloadUrl ? (
+              <TouchableOpacity
+                style={[styles.primaryBtn, { marginTop: 12 }]}
+                onPress={() => {
+                  const safeUrl = /^https:\/\//i.test(updateDownloadUrl.trim())
+                    ? updateDownloadUrl.trim()
+                    : 'https://github.com/mochafifulislam/danaloka-app/releases';
+                  Linking.openURL(safeUrl).catch(() => {
+                    setUpdateCheckStatus(
+                      'Gagal membuka tautan unduhan. Buka GitHub Releases DanaLoka secara manual.'
+                    );
+                  });
+                }}
+              >
+                <Text style={styles.primaryBtnText}>
+                  Unduh APK {availableUpdateVersion.startsWith('v') ? availableUpdateVersion : `v${availableUpdateVersion}`}
+                </Text>
+              </TouchableOpacity>
+            ) : null}
+
             {updateCheckStatus && !availableUpdateVersion ? (
               <TouchableOpacity
                 style={[styles.secondaryBtn, { marginTop: 10 }]}
@@ -3338,6 +3366,7 @@ try {
                 <Text style={styles.secondaryBtnText}>Lihat panduan pemasangan APK</Text>
               </TouchableOpacity>
             ) : null}
+
             <TouchableOpacity
               style={[styles.secondaryBtn, { marginTop: 12 }]}
               onPress={() => {
