@@ -1810,7 +1810,7 @@ try {
       <View style={styles.header}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1 }}>
           <Image
-            source={require('./logo DanaLoka.jpg')}
+            source={require('./assets/logo-danaloka.jpg')}
             style={{
               width: 36,
               height: 36,
@@ -2967,7 +2967,7 @@ try {
             }}
           >
             <Image
-              source={require('./logo DanaLoka.jpg')}
+              source={require('./assets/logo-danaloka.jpg')}
               style={{ width: 96, height: 96, borderRadius: 22, marginBottom: 14 }}
               resizeMode="cover"
             />
