@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DanaLoka — Multi-Dana · Lokal Data</title>
+  <meta name="description" content="Aplikasi manajemen keuangan pribadi, multi-dompet, anggaran, tagihan, dan target tabungan yang 100% tersimpan aman secara lokal di perangkat Android Anda." />
+  <link rel="icon" type="image/jpeg" href="../logo%20DanaLoka.jpg" />  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#0B3B36',
+              dark: '#082C28',
+              light: '#135750',
+              soft: '#E6F0EE',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    /* Menyembunyikan scrollbar horizontal agar galeri terlihat lebih bersih */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased transition-colors duration-200 selection:bg-brand selection:text-white dark:bg-[#0D1111] dark:text-slate-100">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800 dark:bg-[#0D1111]/85">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <div class="flex items-center gap-3">
+        <img
+          src="./logo-danaloka.jpg"
+          alt="Logo DanaLoka"
+          class="h-10 w-10 rounded-xl object-cover shadow-sm ring-1 ring-slate-200 dark:ring-slate-700"
+        />        
+        <div>
+          <span class="block text-base font-bold leading-none text-slate-900 dark:text-white">DanaLoka</span>
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Multi-Dana · Lokal Data</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 text-sm font-medium sm:gap-5">
+        <a href="#preview" class="hidden text-slate-600 transition hover:text-brand dark:text-slate-300 dark:hover:text-emerald-400 md:inline">Tampilan</a>
+        <a href="#fitur" class="hidden text-slate-600 transition hover:text-brand dark:text-slate-300 dark:hover:text-emerald-400 md:inline">Fitur</a>
+        <a href="#panduan" class="hidden text-slate-600 transition hover:text-brand dark:text-slate-300 dark:hover:text-emerald-400 md:inline">Cara Install</a>
+
+        <!-- Toggle Dark/Light Mode -->
+        <button id="themeToggle" type="button" aria-label="Ubah Tema"
+                class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-100 text-slate-700 transition hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">
+          <svg id="sunIcon" class="hidden h-4 w-4 dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <svg id="moonIcon" class="block h-4 w-4 dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+
+        <a id="navDownload" href="https://github.com/mochafifulislam/danaloka-app/releases/latest" target="_blank" rel="noopener noreferrer"
+           class="rounded-lg bg-brand px-4 py-2 text-white shadow-sm transition hover:bg-brand-dark">
+          Download
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="mx-auto max-w-5xl px-6 pb-14 pt-16 text-center md:pb-20 md:pt-24">
+    <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-brand-soft px-3.5 py-1 text-xs font-semibold text-brand dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-300">
+      <span class="h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-400"></span>
+      Versi Terbaru: <span id="versionBadge">v1.0.1</span> · Android APK
+    </div>
+
+    <h1 class="mx-auto max-w-3xl text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+      Kelola Keuangan Multi-Dana dengan Privasi <span class="text-brand dark:text-emerald-400">100% Lokal</span>.
+    </h1>
+
+    <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
+      Catat berbagai dompet, pantau batas anggaran bulanan, tagihan rutin, hingga target tabungan tanpa perlu membuat akun atau mengunggah data finansial Anda ke server luar.
+    </p>
+
+    <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+      <a id="heroDownloadBtn" href="https://github.com/mochafifulislam/danaloka-app/releases/latest" target="_blank" rel="noopener noreferrer"
+         class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-brand/20 transition hover:bg-brand-dark sm:w-auto">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+        </svg>
+        Download APK (<span id="btnVersion">v1.0.1</span>)
+      </a>
+      <a href="#panduan"
+         class="inline-flex w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-base font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:bg-slate-700 sm:w-auto">
+        Lihat Panduan Install
+      </a>
+    </div>
+
+    <p id="releaseNote" class="mt-4 text-xs text-slate-500 dark:text-slate-400">
+      Dilengkapi PIN &amp; Biometrik, Pengingat Harian, Ekspor .XLSX, serta Backup/Restore .JSON lokal.
+    </p>
+  </section>
+
+  <!-- Galeri Screenshot Aplikasi -->
+  <section id="preview" class="mx-auto max-w-6xl px-6 pb-20">
+    <div class="mb-8 text-center">
+      <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">Tampilan Aplikasi</h2>
+      <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Geser ke samping untuk melihat antarmuka dan fitur utama DanaLoka.</p>
+    </div>
+
+    <div class="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto pb-6 pt-2">
+      <!-- 1. Beranda -->
+      <figure class="w-60 shrink-0 snap-center sm:w-64">
+        <div class="overflow-hidden rounded-[2rem] border-4 border-slate-900 bg-white shadow-xl dark:border-slate-700">
+          <img src="./screenshots/home.webp" alt="Beranda DanaLoka" class="w-full object-cover" loading="lazy" />
+        </div>
+        <figcaption class="mt-3 text-center text-xs font-semibold text-slate-700 dark:text-slate-300">Beranda &amp; Multi-Dana</figcaption>
+      </figure>
+
+      <!-- 2. Analitik Ringkasan -->
+      <figure class="w-60 shrink-0 snap-center sm:w-64">
+        <div class="overflow-hidden rounded-[2rem] border-4 border-slate-900 bg-white shadow-xl dark:border-slate-700">
+          <img src="./screenshots/analitik-ringkasan.webp" alt="Analitik Ringkasan DanaLoka" class="w-full object-cover" loading="lazy" />
+        </div>
+        <figcaption class="mt-3 text-center text-xs font-semibold text-slate-700 dark:text-slate-300">Perkiraan Saldo &amp; Budget</figcaption>
+      </figure>
+
+      <!-- 3. Analitik Rencana -->
+      <figure class="w-60 shrink-0 snap-center sm:w-64">
+        <div class="overflow-hidden rounded-[2rem] border-4 border-slate-900 bg-white shadow-xl dark:border-slate-700">
+          <img src="./screenshots/analitik-rencana.webp" alt="Rencana Budget dan Tagihan" class="w-full object-cover" loading="lazy" />
+        </div>
+        <figcaption class="mt-3 text-center text-xs font-semibold text-slate-700 dark:text-slate-300">Rencana &amp; Tagihan</figcaption>
+      </figure>
+
+      <!-- 4. Target Tujuan -->
+      <figure class="w-60 shrink-0 snap-center sm:w-64">
+        <div class="overflow-hidden rounded-[2rem] border-4 border-slate-900 bg-white shadow-xl dark:border-slate-700">
+          <img src="./screenshots/analitik-target.webp" alt="Progres Target Tujuan" class="w-full object-cover" loading="lazy" />
+        </div>
+        <figcaption class="mt-3 text-center text-xs font-semibold text-slate-700 dark:text-slate-300">Target Tabungan</figcaption>
+      </figure>
+
+      <!-- 5. Mutasi & Ekspor -->
+      <figure class="w-60 shrink-0 snap-center sm:w-64">
+        <div class="overflow-hidden rounded-[2rem] border-4 border-slate-900 bg-white shadow-xl dark:border-slate-700">
+          <img src="./screenshots/mutasi.webp" alt="Mutasi dan Ekspor Excel JSON" class="w-full object-cover" loading="lazy" />
+        </div>
+        <figcaption class="mt-3 text-center text-xs font-semibold text-slate-700 dark:text-slate-300">Mutasi &amp; Ekspor .XLSX/.JSON</figcaption>
+      </figure>
+
+      <!-- 6. Pengaturan -->
+      <figure class="w-60 shrink-0 snap-center sm:w-64">
+        <div class="overflow-hidden rounded-[2rem] border-4 border-slate-900 bg-white shadow-xl dark:border-slate-700">
+          <img src="./screenshots/pengaturan.webp" alt="Pengaturan DanaLoka" class="w-full object-cover" loading="lazy" />
+        </div>
+        <figcaption class="mt-3 text-center text-xs font-semibold text-slate-700 dark:text-slate-300">PIN, Biometrik &amp; Update</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Keunggulan Utama -->
+  <section id="fitur" class="border-y border-slate-200 bg-white py-16 dark:border-slate-800 dark:bg-[#121717]">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="mb-10 text-center">
+        <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">Dirancang Sederhana, Aman, dan Mandiri</h2>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 sm:text-base">Kendali penuh atas catatan keuangan Anda tanpa ketergantungan server luar.</p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 dark:border-slate-800 dark:bg-[#0D1111]">
+          <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-brand-soft text-sm font-bold text-brand dark:bg-emerald-950 dark:text-emerald-300">01</div>
+          <h3 class="text-lg font-semibold text-slate-900 dark:text-white">Privasi Penuh (Lokal Data)</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            Seluruh transaksi dan anggaran tersimpan langsung di perangkat Anda, dilindungi kunci PIN serta autentikasi biometrik.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 dark:border-slate-800 dark:bg-[#0D1111]">
+          <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-brand-soft text-sm font-bold text-brand dark:bg-emerald-950 dark:text-emerald-300">02</div>
+          <h3 class="text-lg font-semibold text-slate-900 dark:text-white">Multi-Dana &amp; Analitik Cerdas</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            Pisahkan sumber dana (bank/e-wallet), pantau perkiraan ketahanan saldo, anggaran harian/bulanan, tagihan rutin, hingga target tabungan.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 dark:border-slate-800 dark:bg-[#0D1111]">
+          <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-brand-soft text-sm font-bold text-brand dark:bg-emerald-950 dark:text-emerald-300">03</div>
+          <h3 class="text-lg font-semibold text-slate-900 dark:text-white">Ekspor .XLSX &amp; Backup .JSON</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            Unduh laporan mutasi ke Excel kapan saja, serta cadangkan dan pulihkan data menggunakan file JSON secara mandiri saat ganti perangkat.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Panduan Instalasi -->
+  <section id="panduan" class="mx-auto max-w-6xl px-6 py-16">
+    <div class="mb-10 text-center">
+      <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">Panduan Instalasi 3 Langkah</h2>
+      <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 sm:text-base">Ikuti langkah berikut untuk memasang file APK DanaLoka di Android.</p>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-3">
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#121717]">
+        <span class="inline-block rounded-md bg-brand px-2.5 py-1 text-xs font-semibold text-white">Langkah 1</span>
+        <h3 class="mt-3 text-base font-semibold text-slate-900 dark:text-white">Unduh File APK</h3>
+        <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+          Tekan tombol <strong>Download APK</strong> di atas untuk mengunduh versi terbaru langsung dari rilis resmi GitHub.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#121717]">
+        <span class="inline-block rounded-md bg-brand px-2.5 py-1 text-xs font-semibold text-white">Langkah 2</span>
+        <h3 class="mt-3 text-base font-semibold text-slate-900 dark:text-white">Izinkan Instalasi</h3>
+        <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+          Buka file APK yang sudah diunduh. Jika muncul peringatan browser atau <em>Play Protect</em>, pilih <strong>Izinkan / Tetap Install</strong>.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#121717]">
+        <span class="inline-block rounded-md bg-brand px-2.5 py-1 text-xs font-semibold text-white">Langkah 3</span>
+        <h3 class="mt-3 text-base font-semibold text-slate-900 dark:text-white">Buka &amp; Atur PIN</h3>
+        <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+          Jalankan DanaLoka, buat PIN keamanan atau aktifkan biometrik Anda, lalu mulai rapikan dompet serta anggaran bulanan.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white py-8 dark:border-slate-800 dark:bg-[#121717]">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-sm text-slate-500 dark:text-slate-400 sm:flex-row">
+      <p>© 2027 <strong>DanaLoka</strong> · Multi-Dana · Lokal Data</p>
+      <div class="flex items-center gap-5">
+        <a href="https://github.com/mochafifulislam/danaloka-app" target="_blank" rel="noopener noreferrer" class="transition hover:text-brand dark:hover:text-emerald-400">GitHub</a>
+        <a href="https://github.com/mochafifulislam/danaloka-app/releases" target="_blank" rel="noopener noreferrer" class="transition hover:text-brand dark:hover:text-emerald-400">Riwayat Rilis</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script Dark Mode & Auto-Sync version.json -->
+  <script>
+    // 1. Toggle Light / Dark Mode (tersimpan di localStorage)
+    const html = document.documentElement;
+    const toggleBtn = document.getElementById('themeToggle');
+    if (localStorage.getItem('danaloka_theme') === 'dark') {
+      html.classList.add('dark');
+    }
+    toggleBtn.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      localStorage.setItem('danaloka_theme', html.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // 2. Auto-Sync version.json dari GitHub Raw
+    (async () => {
+      const versionUrl = 'https://raw.githubusercontent.com/mochafifulislam/danaloka-app/master/version.json';
+      try {
+        const res = await fetch(versionUrl, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+
+        const ver = data.latestVersion || data.version;
+        const dlUrl = data.downloadUrl || data.url;
+        const notes = data.releaseNotes || data.notes;
+
+        if (ver) {
+          const formatted = ver.startsWith('v') ? ver : `v${ver}`;
+          document.getElementById('versionBadge').textContent = formatted;
+          document.getElementById('btnVersion').textContent = formatted;
+        }
+        if (dlUrl) {
+          document.getElementById('heroDownloadBtn').href = dlUrl;
+          document.getElementById('navDownload').href = dlUrl;
+        }
+        if (notes) {
+          document.getElementById('releaseNote').textContent = `Catatan rilis: ${notes}`;
+        }
+      } catch (err) {
+        console.warn('Gagal memuat version.json, menggunakan tautan fallback.', err);
+      }
+    })();
+  </script>
+</body>
+</html>
